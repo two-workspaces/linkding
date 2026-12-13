@@ -38,6 +38,15 @@ Check the volume attached to this service."
 fi
 rm -f "$DATA/.railway-write-test"
 
+# --- settings: a variable linkding can't parse (LD_DB_OPTIONS that isn't JSON, a bad
+# number) makes every manage.py step fail while uWSGI still starts and answers 500s, so
+# the healthcheck fails and the deploy restarts. Load the settings once first.
+if ! out=$(DJANGO_SETTINGS_MODULE=bookmarks.settings.prod python3 manage.py check 2>&1); then
+  printf '%s\n' "$out" >&2
+  notice "its settings don't load" "$(printf '%s\n' "$out" | grep -v -e '^ ' -e '^Traceback' -e '^$' | tail -n 2)
+One of the service's variables has a value linkding can't use: check any LD_ or OIDC_ variable you added or changed."
+fi
+
 # --- first boot: an account must exist that can sign in, and no stranger may claim it.
 # Upstream creates LD_SUPERUSER_NAME with LD_SUPERUSER_PASSWORD, or with no usable
 # password when the password is empty (meant for proxy sign-in), which would leave a
