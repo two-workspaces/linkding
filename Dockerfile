@@ -18,6 +18,11 @@ COPY railway/notice.py /usr/local/share/railway/notice.py
 # uWSGI logs the visitor from X-Forwarded-For (Railway puts the visitor first) instead
 # of Railway's edge address.
 ENV LD_LOG_X_FORWARDED_FOR=true
+# uWSGI's HTTP router closes the connection after every response without saying so,
+# and Railway's edge, which reuses connections, now and then sent a request down one
+# just as it closed: HTTP 502 "proxy closed idle connection" (2 in 400 API writes).
+# Saying "Connection: close" on every response stops the reuse.
+ENV UWSGI_ROUTE_RUN="addheader:Connection: close"
 
 WORKDIR /etc/linkding
 CMD ["/usr/local/bin/railway-entrypoint.sh"]
