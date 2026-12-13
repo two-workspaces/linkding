@@ -3,5 +3,6 @@
   "short_name": "linkding server",
   "description": "Self-hosted bookmark manager with tags, search and browser extensions",
   "category": "Other",
-  "image": "https://raw.githubusercontent.com/two-workspaces/linkding/main/icon.svg"
+  "image": "https://raw.githubusercontent.com/two-workspaces/linkding/main/icon.svg",
+  "id": "d0ed5b9a-b56d-47aa-b67a-55bade26a1c3"
 }
